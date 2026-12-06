@@ -113,7 +113,7 @@ st.subheader("🤖 مستشار الصيانة والطاقة (Gemini)")
 if st.button("تحليل بيانات اليوم وإعطاء توصيات"):
     with st.spinner("جاري تحليل البيانات الشاملة..."):
         client = genai.Client(api_key=st.secrets["GEMINI_API_KEY"])
-        prompt = (
+        prompt = (Réponds OBLIGATOIREMENT en langue ARABE claire et professionnelle.
             f"En tant qu'ingénieur maintenance et énergie à SODECSA (Maroc), analyse ce rapport du {date_str} et donne 3 recommandations courtes :\n"
             f"- Compresseur Kaeser : Temp {temp_val}°C, Pression {press_val} bar, Efficacité {eff_val}%\n"
             f"- Énergie 24h : {total_24h} kWh (Coût: {cout_24h} MAD, Pointe: {pointe_share}%), Cos Phi {cosphi_val}\n"
