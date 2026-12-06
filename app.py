@@ -7,7 +7,7 @@ st.set_page_config(page_title="Dashboard SODECSA", page_icon="🏭", layout="cen
 @st.cache_data(ttl=300)
 def load_data():
     sheet_id = "1snmqUnrT-gWoXUHgmSitOrxX1SjsGEaGdGRlhBiRN-4"
-    url = f"https://google.com{sheet_id}/gviz/tq?tqx=out:csv"
+    url = f"https://docs.google.com/spreadsheets/d/{sheet_id}/gviz/tq?tqx=out:csv"
     df = pd.read_csv(url)
     return df.dropna(subset=['Date'])
 
