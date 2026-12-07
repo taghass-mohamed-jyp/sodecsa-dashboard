@@ -9,7 +9,7 @@ def load_data():
     sheet_id = "1snmqUnrT-gWoXUHgmSitOrxX1SjsGEaGdGRlhBiRN-4"
     url = f"https://docs.google.com/spreadsheets/d/{sheet_id}/gviz/tq?tqx=out:csv"
     df = pd.read_csv(url)
-        df_fac = pd.read_csv(url_factures)
+    df_fac = pd.read_csv(url_factures)
     df_fac.columns = df_fac.columns.str.strip()  # <-- زيد غير هاد السطر هنا
 
     return df.dropna(subset=['Date'])
