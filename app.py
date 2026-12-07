@@ -116,7 +116,10 @@ st.divider()
 st.header("🧾 تتبع الفواتير الشهرية والتنبؤ بالفاتورة القادمة")
 
 sheet_id = "1snmqUnrT-gWoXUHgmSitOrxX1SjsGEaGdGRlhBiRN-4"
-url_factures = "https://google.com" + sheet_id + "/gviz/tq?tqx=out:csv&sheet=Factures_Elec"
+p1 = "https:" + "//docs." + "google.com"
+p2 = "/spreadsheets/d/" + sheet_id + "/gviz/tq?tqx=out:csv&sheet=Factures_Elec"
+url_factures = p1 + p2
+
 
 
 try:
