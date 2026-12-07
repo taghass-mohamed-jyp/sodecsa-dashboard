@@ -7,10 +7,11 @@ st.set_page_config(page_title="Dashboard SODECASA", layout="wide")
 @st.cache_data(ttl=300)
 def load_data():
     sheet_id = "1snmqUnrT-gWoXUHgmSitOrxX1SjsGEaGdGRlhBiRN-4"
-    url = "https://google.com"
+    url = "https://google.com" + sheet_id + "/export?format=csv&gid=0"
     df = pd.read_csv(url)
     df.columns = df.columns.str.strip()
     return df.dropna(subset=['Date'])
+
 
 def clean_num(val, default=0.0):
     if pd.isna(val) or str(val).strip() == "":
@@ -111,7 +112,9 @@ st.bar_chart(chart_df)
 st.divider()
 st.header("🧾 تتبع الفواتير الشهرية والتنبؤ بالفاتورة القادمة")
 
-url_factures = "https://google.com"
+sheet_id = "1snmqUnrT-gWoXUHgmSitOrxX1SjsGEaGdGRlhBiRN-4"
+url_factures = "https://google.com" + sheet_id + "/gviz/tq?tqx=out:csv&sheet=Factures_Elec"
+
 
 try:
     df_fac = pd.read_csv(url_factures)
