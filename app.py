@@ -114,7 +114,6 @@ st.header("🧾 تتبع الفواتير الشهرية والتنبؤ بالف
 # قراءة ورقة الفواتير من نفس ملف Google Sheets
 url_factures = "https://google.com"
 
-
 try:
     df_fac = pd.read_csv(url_factures)
     
