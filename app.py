@@ -109,15 +109,20 @@ chart_df = df.iloc[1:].set_index('Date')[['Conso_Jour', 'Conso_Nuit', 'Conso_Poi
 chart_df.columns = ['النهار (Jour)', 'الليل (Nuit)', 'الذروة (Pointe)']
 st.bar_chart(chart_df)
 st.divider()
+st.divider()
 st.header("🧾 تتبع الفواتير الشهرية والتنبؤ بالفاتورة القادمة")
 
-# قراءة ورقة الفواتير من نفس ملف Google Sheets
 url_factures = "https://google.com"
 
 try:
     df_fac = pd.read_csv(url_factures)
     
-    # عرض بطاقات آخر فاتورة (نونبر 2026) مع المقارنة بأكتوبر
+    # تنظيف وتحويل الأرقام
+    num_cols = ['Energie_Facturee_kWh', 'Heures_Pointe_kWh', 'Reactif_kVArh', 'Puissance_Appelee_kVA', 'Cos_Phi_Facture', 'Montant_TTC_MAD']
+    for c in num_cols:
+        if c in df_fac.columns:
+            df_fac[c] = pd.to_numeric(df_fac[c].astype(str).str.replace(',', '.').str.strip(), errors='coerce')
+
     derniere = df_fac.iloc[-1]
     precedente = df_fac.iloc[-2]
     
@@ -125,12 +130,13 @@ try:
     col1.metric(
         f"فاتورة {derniere['Mois']}",
         f"{derniere['Montant_TTC_MAD']:,.0f} MAD",
-        f"{derniere['Montant_TTC_MAD'] - precedente['Montant_TTC_MAD']:,.0f} MAD"
+        f"{derniere['Montant_TTC_MAD'] - precedente['Montant_TTC_MAD']:,.0f} MAD",
+        delta_color="inverse"
     )
     col2.metric(
         "القدرة المطلوبة (kVA)",
-        f"{derniere['Puissance_Appelee_kVA']} kVA",
-        f"{derniere['Puissance_Appelee_kVA'] - precedente['Puissance_Appelee_kVA']} kVA",
+        f"{derniere['Puissance_Appelee_kVA']:.0f} kVA",
+        f"{derniere['Puissance_Appelee_kVA'] - precedente['Puissance_Appelee_kVA']:.0f} kVA",
         delta_color="inverse"
     )
     col3.metric(
@@ -140,18 +146,17 @@ try:
         delta_color="inverse"
     )
 
-    # مبيان تطور الاستهلاك الشهري والطاقة التفاعلية
     st.subheader("📊 مقارنة الفواتير الشهرية (غشت - نونبر 2026)")
     st.bar_chart(df_fac.set_index('Mois')[['Energie_Facturee_kWh', 'Reactif_kVArh']])
 
-    # التنبؤ بالفاتورة القادمة بناءً على متوسط القراءات اليومية
-    moyenne_jour_kwh = df['Total_Elec_Jour_kWh'].mean()
-    estimation_mois_kwh = moyenne_jour_kwh * 30
-    estimation_mad = estimation_mois_kwh * 1.15  # متوسط السعر شامل الضريبة
-    st.info(f"🔮 **التنبؤ بالفاتورة القادمة (30 يوم):** بناءً على متوسطك اليومي الحالي ({moyenne_jour_kwh:,.0f} kWh/يوم)، الاستهلاك المتوقع هو **{estimation_mois_kwh:,.0f} kWh** (حوالي **{estimation_mad:,.0f} MAD**).")
+    # التنبؤ بالفاتورة القادمة
+    moyenne_mois_kwh = df_fac['Energie_Facturee_kWh'].mean()
+    estimation_mad = moyenne_mois_kwh * 1.26
+    st.info(f"🔮 **التنبؤ بالفاتورة القادمة (30 يوم):** متوسط الاستهلاك الشهري هو **{moyenne_mois_kwh:,.0f} kWh** (التكلفة التقديرية: **{estimation_mad:,.0f} MAD**).")
 
 except Exception as e:
-    st.warning("أضف ورقة باسم 'Factures_Elec' في Google Sheets لتفعيل تتبع الفواتير والتنبؤ.")
+    st.error(f"الخطأ التقني هو: {e}")
+
 
 st.subheader("🤖 مستشار الصيانة والطاقة (Gemini)")
 if st.button("تحليل بيانات اليوم وإعطاء توصيات"):
