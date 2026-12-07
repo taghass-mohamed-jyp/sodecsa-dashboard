@@ -7,7 +7,7 @@ st.set_page_config(page_title="Dashboard SODECASA", layout="wide")
 @st.cache_data(ttl=300)
 def load_data():
     sheet_id = "1snmqUnrT-gWoXUHgmSitOrxX1SjsGEaGdGRlhBiRN-4"
-        p1 = "https:" + "//docs." + "google.com"
+    p1 = "https:" + "//docs." + "google.com"
     p2 = "/spreadsheets/d/" + sheet_id + "/export?format=csv&gid=0"
     url = p1 + p2
 
