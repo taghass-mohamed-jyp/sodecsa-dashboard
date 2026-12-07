@@ -7,7 +7,7 @@ st.set_page_config(page_title="Dashboard SODECASA", layout="wide")
 @st.cache_data(ttl=300)
 def load_data():
     sheet_id = "1snmqUnrT-gWoXUHgmSitOrxX1SjsGEaGdGRlhBiRN-4"
-    url = f"https://google.com{sheet_id}/gviz/tq?tqx=out:csv&sheet=الورقة1"
+    url = "https://google.com"
     df = pd.read_csv(url)
     df.columns = df.columns.str.strip()
     return df.dropna(subset=['Date'])
